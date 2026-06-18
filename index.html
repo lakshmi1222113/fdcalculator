@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FD Calculator</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .calculater{
+            width:450px;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#0d47a1;
+            margin-bottom:25px;
+        }
+
+        .input-section{
+            margin:20px 0;
+        }
+
+        label{
+            display:block;
+            font-weight:bold;
+            margin-bottom:8px;
+            color:#333;
+        }
+
+        input[type="range"]{
+            width:100%;
+        }
+
+        .value-display{
+            display:block;
+            margin-top:5px;
+            font-weight:bold;
+            color:#1565c0;
+        }
+
+        button{
+            width:100%;
+            background:#1565c0;
+            color:white;
+            border:none;
+            padding:12px;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:15px;
+        }
+
+        button:hover{
+            background:#0d47a1;
+        }
+
+        .output-section{
+            margin-top:25px;
+            padding:15px;
+            background:#f5f7fa;
+            border-radius:10px;
+        }
+
+        .output-section p{
+            display:flex;
+            justify-content:space-between;
+            font-size:18px;
+            margin:12px 0;
+        }
+
+        .result{
+            color:#2e7d32;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculater">
+
+    <h1>FD Calculator</h1>
+
+    <div class="input-section">
+        <label for="investiment">Investment Amount</label>
+        <input type="range" id="investiment" min="1000" max="1000000" step="1000" value="100000">
+        <span class="value-display" id="investiment-value">1,00,000</span>
+    </div>
+
+    <div class="input-section">
+        <label for="interest-rate">Interest Rate (%)</label>
+        <input type="range" id="interest-rate" min="1" max="18" step="0.1" value="6.5">
+        <span class="value-display" id="interest-rate-value">6.5%</span>
+    </div>
+
+    <div class="input-section">
+        <label for="time-period">Time Period (Years)</label>
+        <input type="range" id="time-period" min="1" max="30" step="1" value="5">
+        <span class="value-display" id="time-period-value">5 Years</span>
+    </div>
+
+    <button onclick="calculator()">Calculate FD</button>
+
+    <div class="output-section">
+        <p>Invested Amount <span class="result" id="invested-amount">₹0</span></p>
+        <p>Estimated Returns <span class="result" id="Estimated-returns">₹0</span></p>
+        <p>Total Amount <span class="result" id="total-value">₹0</span></p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
